@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой первый Web App</title>
+    <!-- Подключаем библиотеку Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            text-align: center;
+            background-color: var(--tg-theme-bg-color, #fff);
+            color: var(--tg-theme-text-color, #222);
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: var(--tg-theme-button-color, #2ea6ff);
+            color: var(--tg-theme-button-text-color, #fff);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Привет из Web App!</h1>
+    <p>Это интерфейс, который открылся внутри Telegram.</p>
+
+    <button id="sendDataBtn">Нажми меня!</button>
+
+    <script>
+        // Ждем, пока страница полностью загрузится
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем объект WebApp от Telegram
+            const tg = window.Telegram.WebApp;
+
+            // Сообщаем Telegram, что мы готовы и хотим развернуть приложение на весь экран
+            tg.ready();
+            tg.expand();
+
+            // Находим нашу кнопку по её ID
+            const btn = document.getElementById('sendDataBtn');
+
+            // Добавляем обработчик события "клик" на кнопку
+            btn.addEventListener('click', function() {
+                // Данные, которые мы отправим боту (может быть текст или JSON строка)
+                const dataToSend = 'Привет от пользователя!';
+
+                // Отправляем данные обратно в бот (они придут как сообщение в чат)
+                tg.sendData(dataToSend);
+
+                // Можно также показать уведомление
+                // tg.showAlert('Данные отправлены!');
+            });
+
+            // Опционально: показываем главную кнопку Telegram
+            // tg.MainButton.setText('Отправить').show();
+        });
+    </script>
+</body>
+</html>
